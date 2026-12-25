@@ -18,6 +18,8 @@ window.ZQ_CONFIG = {
     instagram: "https://www.instagram.com/zuberqureshi786/",
   },
 
+  leadSubmitUrl: "/api/lead-submit.php",
+
   learning: {
     fellowshipApplyUrl: "#apply-placeholder", // TODO: replace with real application form URL
     careerEnrollUrl: "#enroll-placeholder", // TODO: replace with real enrollment URL

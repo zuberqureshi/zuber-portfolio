@@ -62,7 +62,10 @@ require dirname(__DIR__) . '/includes/zq-boot.php';
 
         <div class="surface-card reveal">
           <h3>Send a message</h3>
-          <form data-zq-contact-form>
+          <form data-zq-contact-form data-zq-lead-form="contact">
+            <input type="hidden" name="form_type" value="contact">
+            <input type="hidden" name="source_page" value="/contact/">
+            <input type="text" name="company_website" value="" tabindex="-1" autocomplete="off" class="zq-hp" aria-hidden="true">
             <div class="form-group">
               <label for="name">Name</label>
               <input id="name" name="name" type="text" required autocomplete="name">
@@ -79,6 +82,7 @@ require dirname(__DIR__) . '/includes/zq-boot.php';
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" required></textarea>
             </div>
+            <p class="zq-form-status" data-zq-form-status hidden></p>
             <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Send Message</button>
           </form>
         </div>

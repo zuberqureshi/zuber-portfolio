@@ -800,6 +800,33 @@ h3 {
   flex-shrink: 0;
 }
 
+.zq-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.zq-form-status {
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.zq-form-status.is-ok {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.zq-form-status.is-err {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
 .form-group {
   margin-bottom: 1rem;
 }

@@ -56,7 +56,10 @@ require dirname(__DIR__, 2) . '/includes/zq-boot.php';
         <aside class="fq-form-card" id="enroll">
           <h3>Request a callback</h3>
           <p class="sub">Book a free counselling call — we’ll share batch, fees and admission steps.</p>
-          <form data-zq-career-form>
+          <form data-zq-career-form data-zq-lead-form="career">
+            <input type="hidden" name="form_type" value="career">
+            <input type="hidden" name="source_page" value="/learning/ai-engineering-career-program/">
+            <input type="text" name="company_website" value="" tabindex="-1" autocomplete="off" class="zq-hp" aria-hidden="true">
             <div class="form-group">
               <label for="cp-name">Full name *</label>
               <input id="cp-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
@@ -84,6 +87,7 @@ require dirname(__DIR__, 2) . '/includes/zq-boot.php';
               <label for="cp-goal">Primary goal (optional)</label>
               <input id="cp-goal" name="goal" type="text" placeholder="e.g. AI engineering role / portfolio">
             </div>
+            <p class="zq-form-status" data-zq-form-status hidden></p>
             <button class="fq-submit" type="submit">Request a callback</button>
             <p class="fq-form-note"><i class="bi bi-info-circle"></i> <span data-zq-text="careerPrice">Pricing to be announced</span></p>
             <p class="fq-consent">I authorise Learning with Zuber to contact me with program updates via Email / SMS / WhatsApp / Call. Separate from the free fellowship.</p>

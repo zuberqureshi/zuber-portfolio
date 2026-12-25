@@ -89,67 +89,63 @@
     if (map[key]) el.textContent = map[key];
   });
 
-  // Contact form → mailto (preserves existing no-backend behavior, better UX)
-  const form = document.querySelector("[data-zq-contact-form]");
-  if (form) {
+  const leadEndpoint = cfg.leadSubmitUrl || "/api/lead-submit.php";
+
+  const setFormStatus = (form, type, text) => {
+    const el = form.querySelector("[data-zq-form-status]");
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || "";
+    el.classList.toggle("is-ok", type === "ok");
+    el.classList.toggle("is-err", type === "err");
+  };
+
+  const submitLeadForm = async (form) => {
+    const btn = form.querySelector('[type="submit"]');
+    const original = btn ? btn.innerHTML : "";
+    setFormStatus(form, "", "");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = "Sending…";
+    }
+    try {
+      const fd = new FormData(form);
+      const payload = {};
+      fd.forEach((value, key) => {
+        payload[key] = String(value);
+      });
+      payload.source_page = payload.source_page || window.location.pathname;
+      const params = new URLSearchParams(window.location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((key) => {
+        if (params.get(key)) payload[key] = params.get(key);
+      });
+      const res = await fetch(leadEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Could not submit. Please try again.");
+      }
+      form.reset();
+      setFormStatus(form, "ok", data.message || "Thanks! We received your details.");
+    } catch (err) {
+      setFormStatus(form, "err", err && err.message ? err.message : "Could not submit. Please try again.");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = original;
+      }
+    }
+  };
+
+  document.querySelectorAll("[data-zq-lead-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const fd = new FormData(form);
-      const name = String(fd.get("name") || "").trim();
-      const email = String(fd.get("email") || "").trim();
-      const subject = String(fd.get("subject") || "Website inquiry").trim();
-      const message = String(fd.get("message") || "").trim();
-      const to = (cfg.profile && cfg.profile.email) || "zuberqureshi95@gmail.com";
-      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      submitLeadForm(form);
     });
-  }
-
-  // Fellowship lead form → mailto (or external URL when configured)
-  const fellowshipForm = document.querySelector("[data-zq-fellowship-form]");
-  if (fellowshipForm) {
-    fellowshipForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fd = new FormData(fellowshipForm);
-      const name = String(fd.get("name") || "").trim();
-      const email = String(fd.get("email") || "").trim();
-      const phone = String(fd.get("phone") || "").trim();
-      const status = String(fd.get("status") || "").trim();
-      const city = String(fd.get("city") || "").trim();
-      const applyUrl = learning.fellowshipApplyUrl;
-      if (applyUrl && !applyUrl.startsWith("#")) {
-        window.location.href = applyUrl;
-        return;
-      }
-      const to = (cfg.profile && cfg.profile.email) || "zuberqureshi95@gmail.com";
-      const subject = "Fellowship Application — India's 100 AI Builders";
-      const body = `Fellowship lead\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nStatus: ${status}\nCity/College: ${city || "-"}`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
-
-  // Career program lead form
-  const careerForm = document.querySelector("[data-zq-career-form]");
-  if (careerForm) {
-    careerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fd = new FormData(careerForm);
-      const name = String(fd.get("name") || "").trim();
-      const email = String(fd.get("email") || "").trim();
-      const phone = String(fd.get("phone") || "").trim();
-      const status = String(fd.get("status") || "").trim();
-      const goal = String(fd.get("goal") || "").trim();
-      const enrollUrl = learning.careerEnrollUrl;
-      if (enrollUrl && !enrollUrl.startsWith("#")) {
-        window.location.href = enrollUrl;
-        return;
-      }
-      const to = (cfg.profile && cfg.profile.email) || "zuberqureshi95@gmail.com";
-      const subject = "Career Program Enrollment Interest — Learning with Zuber";
-      const body = `Career program lead\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nStatus: ${status}\nGoal: ${goal || "-"}`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
+  });
 
   // Learning hub also uses sticky bar — lift WA button
   if (document.body.classList.contains("page-program")) {

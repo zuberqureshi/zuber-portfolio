@@ -55,7 +55,10 @@ require dirname(__DIR__, 2) . '/includes/zq-boot.php';
         <aside class="fq-form-card" id="apply">
           <h3>Apply for the Fellowship</h3>
           <p class="sub">Share your details — we'll guide you on the assessment &amp; next steps.</p>
-          <form data-zq-fellowship-form>
+          <form data-zq-fellowship-form data-zq-lead-form="fellowship">
+            <input type="hidden" name="form_type" value="fellowship">
+            <input type="hidden" name="source_page" value="/learning/fellowship/">
+            <input type="text" name="company_website" value="" tabindex="-1" autocomplete="off" class="zq-hp" aria-hidden="true">
             <div class="form-group">
               <label for="fq-name">Full name *</label>
               <input id="fq-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
@@ -82,6 +85,7 @@ require dirname(__DIR__, 2) . '/includes/zq-boot.php';
               <label for="fq-city">City / College (optional)</label>
               <input id="fq-city" name="city" type="text" placeholder="City or college name">
             </div>
+            <p class="zq-form-status" data-zq-form-status hidden></p>
             <button class="fq-submit" type="submit">Apply for Free Fellowship</button>
             <p class="fq-form-note"><i class="bi bi-shield-check"></i> Selection-based · Applying does not guarantee admission</p>
             <p class="fq-consent">By submitting, you agree to be contacted about the fellowship via email / WhatsApp / call regarding assessments and updates.</p>

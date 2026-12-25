@@ -6,3 +6,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [L]
+
+# Block direct access to DB credentials
+<Files "db-config.php">
+  Require all denied
+</Files>
+<Files "db-config.example.php">
+  Require all denied
+</Files>

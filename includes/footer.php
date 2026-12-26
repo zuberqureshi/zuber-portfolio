@@ -23,6 +23,7 @@ if (!defined('ZQ_BOOTED')) {
             <a href="<?= htmlspecialchars(zq_url('experience/'), ENT_QUOTES, 'UTF-8') ?>">Experience</a>
             <a href="<?= htmlspecialchars(zq_url('projects/'), ENT_QUOTES, 'UTF-8') ?>">Projects</a>
             <a href="<?= htmlspecialchars(zq_url('contact/'), ENT_QUOTES, 'UTF-8') ?>">Contact</a>
+            <a href="<?= htmlspecialchars(zq_url('policies/'), ENT_QUOTES, 'UTF-8') ?>">Policies</a>
           </div>
         </div>
         <div>

@@ -1153,6 +1153,51 @@ h3 {
   padding: calc(var(--zq-nav-h) + 3rem) 0 2rem;
 }
 
+.policy-app-card,
+.policy-doc {
+  background: var(--zq-surface);
+  border: 1px solid var(--zq-border);
+  border-radius: var(--zq-radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.policy-app-card {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.policy-app-card h2 {
+  margin: 0.2rem 0 0.55rem;
+}
+
+.policy-app-card p {
+  margin: 0;
+  color: var(--zq-muted);
+}
+
+.policy-doc h2 {
+  margin: 1.8rem 0 0.7rem;
+  font-size: 1.2rem;
+}
+
+.policy-doc h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1.02rem;
+}
+
+.policy-doc p,
+.policy-doc li {
+  color: var(--zq-muted);
+}
+
+.policy-doc ul {
+  margin: 0.4rem 0 0.8rem 1.15rem;
+}
+
+.policy-doc a {
+  color: var(--zq-accent-2);
+}
+
 /* ---------- Motion ---------- */
 .reveal {
   opacity: 0;
